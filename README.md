@@ -5,6 +5,8 @@ Yoruba, Spanish, French, and German into English.
 
 ## Student Information
 
+- **Name:** Oyebade Testimony Olurunfemi
+- **GitHub ID:** [@oyebadetestimony](https://github.com/oyebadetestimony)
 - **Matric number:** BHU/26/04/09/0119
 
 ## Run the program
