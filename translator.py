@@ -1,5 +1,8 @@
 """Translate words in English, Yoruba, Spanish, French, and German to English."""
 
+import tkinter as tk
+from tkinter import ttk
+
 WORD_TRANSLATIONS = {
     "hello": {
         "English": "hello",
@@ -161,24 +164,54 @@ def translate_to_english(word, language):
     return TRANSLATIONS_TO_ENGLISH[language].get(word.strip().casefold())
 
 
-if __name__ == "__main__":
-    print("Translate a word to English (enter 'q' to quit).")
-    print(f"Languages: {', '.join(LANGUAGES)}")
+def create_app(root):
+    """Build the translator window."""
+    root.title("NAIJA TRANSLATION")
+    root.resizable(False, False)
 
-    while True:
-        language = input("Enter the word's language: ").strip()
-        if language.casefold() == "q":
-            break
-        if language.title() not in TRANSLATIONS_TO_ENGLISH:
-            print(f"Unsupported language. Choose from: {', '.join(LANGUAGES)}")
-            continue
+    content = ttk.Frame(root, padding=20)
+    content.grid()
 
-        word = input("Enter a word: ").strip()
-        if word.casefold() == "q":
-            break
-        translation = translate_to_english(word, language)
+    ttk.Label(content, text="Select a language:").grid(
+        row=0, column=0, sticky="w", pady=(0, 6)
+    )
+    selected_language = tk.StringVar(value=LANGUAGES[0])
+    language_menu = ttk.Combobox(
+        content,
+        textvariable=selected_language,
+        values=LANGUAGES,
+        state="readonly",
+        width=28,
+    )
+    language_menu.grid(row=1, column=0, sticky="ew", pady=(0, 14))
 
-        if translation is None:
-            print("Word not found in the dictionary.")
+    ttk.Label(content, text="Enter a word:").grid(
+        row=2, column=0, sticky="w", pady=(0, 6)
+    )
+    word_input = ttk.Entry(content, width=32)
+    word_input.grid(row=3, column=0, sticky="ew", pady=(0, 14))
+
+    translated_word = tk.StringVar(value="Translated word: ")
+    result_label = ttk.Label(
+        content, textvariable=translated_word, wraplength=280
+    )
+    result_label.grid(row=4, column=0, sticky="w", pady=(0, 14))
+
+    def translate():
+        word = word_input.get()
+        language = selected_language.get()
+        result = translate_to_english(word, language)
+        if result is None:
+            translated_word.set("Translated word: Word not found.")
         else:
-            print(f"English: {translation}")
+            translated_word.set(f"Translated word: {result}")
+
+    translate_button = ttk.Button(content, text="Translate", command=translate)
+    translate_button.grid(row=5, column=0, sticky="ew")
+    word_input.focus()
+
+
+if __name__ == "__main__":
+    window = tk.Tk()
+    create_app(window)
+    window.mainloop()

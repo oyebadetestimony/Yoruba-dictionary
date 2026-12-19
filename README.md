@@ -1,7 +1,7 @@
 # Multilingual Dictionary
 
-This assignment contains a Python program that translates words from English,
-Yoruba, Spanish, French, and German into English.
+This assignment contains a Tkinter desktop program that translates 20 words
+from English, Yoruba, Spanish, French, and German into English.
 
 ## Student Information
 
@@ -17,6 +17,6 @@ Run the following command from this directory:
 python3 translator.py
 ```
 
-Choose the language of the word, then enter the word to see its English
-translation. Enter `q` to quit. The dictionary contains 20 words; translations
-should be entered with their accents and diacritics where shown.
+Select the language of the word from the dropdown, enter the word, and click
+**Translate**. The English translation appears below the word field. Enter
+translations with their accents and diacritics where shown.
